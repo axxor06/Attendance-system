@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Attendance Register: attendance, timetable and academic records for HODs, faculty and students." />
+    <meta name="theme-color" content="#f6f1e6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08111f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" type="image/webp" href="/brand/logo-384.webp" />
+    <title>Attendance Register</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('attendance-register.theme') || 'system';
+          const dark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch { document.documentElement.dataset.theme = 'light'; }
+      })();
+    </script>
+    <style>
+      /* Boot splash: painted before any JavaScript or stylesheet loads, then replaced by React.
+         Mirrors components/common/LoadingScreen.jsx. Colours match the theme tokens. */
+      html { background: #efe9dc; }
+      html[data-theme="dark"] { background: #08111f; }
+      .boot { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0f2040; }
+      html[data-theme="dark"] .boot { color: #ede7d8; }
+      .boot-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .boot-logo { width: 144px; height: 144px; display: flex; align-items: center; justify-content: center; }
+      html[data-theme="dark"] .boot-logo { background: #fbf7ee; border-radius: 24%; box-sizing: border-box; box-shadow: inset 0 0 0 1px rgba(15,32,64,.08); }
+      .boot-logo img { height: 112px; width: auto; display: block; }
+      html[data-theme="dark"] .boot-logo img { height: 112px; }
+      .boot h1 { margin: 24px 0 0; font-family: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 600; letter-spacing: -.015em; }
+      .boot p { margin: 6px 0 0; font-size: 14px; color: #5b6680; }
+      html[data-theme="dark"] .boot p { color: #97a3ba; }
+      .boot-bar { position: relative; margin-top: 28px; width: 144px; height: 3px; overflow: hidden; border-radius: 999px; background: rgba(15,32,64,.12); }
+      html[data-theme="dark"] .boot-bar { background: rgba(237,231,216,.14); }
+      .boot-bar::after { content: ''; position: absolute; inset: 0; width: 42%; border-radius: inherit; background: #0d6870; animation: boot-slide 1.15s cubic-bezier(.65,0,.35,1) infinite; }
+      html[data-theme="dark"] .boot-bar::after { background: #55b9bd; }
+      @keyframes boot-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+      @media (prefers-reduced-motion: reduce) { .boot-bar::after { animation: none; width: 55%; } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <main class="boot" role="status" aria-live="polite" aria-busy="true">
+        <div class="boot-inner">
+          <div class="boot-logo"><img src="/brand/logo-384.webp" alt="Attendance Register" width="108" height="112" /></div>
+          <h1>Attendance Register</h1>
+          <p>Loading your workspace</p>
+          <div class="boot-bar" aria-hidden="true"></div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+    <noscript>Attendance Register needs JavaScript to run. Please enable JavaScript and reload.</noscript>
+  </body>
+</html>

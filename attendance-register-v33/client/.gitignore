@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+*.log
+
+# ---- Secrets and key material (never commit / never ship in an image or ZIP) ----------
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.csr
+*.jks
+certs/
+**/certs/
+.env
+.env.*
+!.env.example
+*.whl

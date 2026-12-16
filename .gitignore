@@ -1,0 +1,30 @@
+# ---- Secrets and key material: never commit, never package -------------------------
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.csr
+*.jks
+id_rsa*
+id_ed25519*
+certs/
+**/certs/
+.env
+.env.*
+!.env.example
+secrets/
+
+# ---- Dependencies and build output --------------------------------------------------
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# ---- Stray tooling artefacts ----------------------------------------------------------
+*.whl
+__pycache__/
+.DS_Store
+Thumbs.db
